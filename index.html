@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automotive Welding Jig Configurator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Component Library -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-robot"></i>
+                <h1>JigMaster Pro</h1>
+            </div>
+            
+            <div class="component-category">
+                <h2>Base Units</h2>
+                <div class="component-grid">
+                    <div class="component-item" draggable="true" data-type="base_plate">
+                        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <span>Base Plate</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="rest_block">
+                        <div class="icon"><i class="fa-solid fa-cube"></i></div>
+                        <span>Rest Block</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h2>Clamping Units</h2>
+                <div class="component-grid">
+                    <div class="component-item" draggable="true" data-type="clamp_toggle">
+                        <div class="icon"><i class="fa-solid fa-hand-holding"></i></div>
+                        <span>Toggle Clamp</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="clamp_swing">
+                        <div class="icon"><i class="fa-solid fa-rotate"></i></div>
+                        <span>Swing Clamp</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="clamp_power">
+                        <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                        <span>Power Clamp</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="clamp_l">
+                        <div class="icon"><i class="fa-solid fa-l"></i></div>
+                        <span>L-Clamp</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="clamp_pin">
+                        <div class="icon"><i class="fa-solid fa-thumbtack"></i></div>
+                        <span>Pin Clamp</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h2>Locating Units</h2>
+                <div class="component-grid">
+                    <div class="component-item" draggable="true" data-type="pin_round">
+                        <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <span>Round Pin</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="pin_diamond">
+                        <div class="icon"><i class="fa-regular fa-gem"></i></div>
+                        <span>Diamond Pin</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h2>Adjustment</h2>
+                <div class="component-grid">
+                    <div class="component-item" draggable="true" data-type="shim_pack">
+                        <div class="icon"><i class="fa-solid fa-align-justify"></i></div>
+                        <span>Shim Pack</span>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="wedge_unit">
+                        <div class="icon"><i class="fa-solid fa-play" style="transform: rotate(30deg);"></i></div>
+                        <span>Wedge Unit</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Canvas Area -->
+        <main class="main-content">
+            <header class="toolbar">
+                <div class="tools-left">
+                    <button id="btn-select" class="tool-btn active" title="Select (V)"><i class="fa-solid fa-arrow-pointer"></i></button>
+                    <button id="btn-line" class="tool-btn" title="Line (L)"><i class="fa-solid fa-minus"></i></button>
+                    <button id="btn-circle" class="tool-btn" title="Circle (C)"><i class="fa-solid fa-circle"></i></button>
+                    <button id="btn-ellipse" class="tool-btn" title="Ellipse (EL)"><i class="fa-solid fa-oval"></i></button>
+                    <button id="btn-rectangle" class="tool-btn" title="Rectangle (REC)"><i class="fa-solid fa-square"></i></button>
+                    <button id="btn-polygon" class="tool-btn" title="Polygon (POL)"><i class="fa-solid fa-draw-polygon"></i></button>
+                    <button id="btn-arrow" class="tool-btn" title="Arrow"><i class="fa-solid fa-arrow-right"></i></button>
+                    <button id="btn-text" class="tool-btn" title="Text (T)"><i class="fa-solid fa-font"></i></button>
+                    <button id="btn-freehand" class="tool-btn" title="Freehand"><i class="fa-solid fa-pencil"></i></button>
+                    <button id="btn-erase" class="tool-btn" title="Erase (E)"><i class="fa-solid fa-eraser"></i></button>
+                    <button id="btn-pan" class="tool-btn" title="Pan (H)"><i class="fa-solid fa-hand"></i></button>
+                </div>
+                <div class="tools-center">
+                    <span class="project-title">New Jig Layout 01</span>
+                </div>
+                <div class="tools-right">
+                    <button id="btn-clear" class="tool-btn danger"><i class="fa-solid fa-trash"></i> Clear</button>
+                    <button id="btn-export" class="tool-btn primary"><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+            </header>
+            
+            <div class="canvas-wrapper" id="canvas-container">
+                <canvas id="jig-canvas"></canvas>
+                <div class="canvas-overlay-info">
+                    Scale: 1:10 | Grid: 50mm
+                </div>
+            </div>
+        </main>
+
+        <!-- Properties Panel -->
+        <aside class="properties-panel" id="properties-panel">
+            <h2>Properties</h2>
+            <div class="no-selection">Select a component to view properties</div>
+            <div class="properties-content hidden">
+                <div class="prop-group">
+                    <label>Type</label>
+                    <input type="text" id="prop-type" readonly>
+                </div>
+                <div class="prop-group">
+                    <label>ID</label>
+                    <input type="text" id="prop-id" readonly>
+                </div>
+                <div class="prop-group">
+                    <label>Position X (mm)</label>
+                    <input type="number" id="prop-x">
+                </div>
+                <div class="prop-group">
+                    <label>Position Y (mm)</label>
+                    <input type="number" id="prop-y">
+                </div>
+                <div class="prop-group">
+                    <label>Rotation (°)</label>
+                    <input type="number" id="prop-rotation">
+                </div>
+                <div class="prop-group dynamic-props" id="dynamic-props">
+                    <!-- Dynamic properties injected here -->
+                </div>
+                <div class="prop-actions">
+                    <button id="btn-delete-comp" class="btn-delete">Delete</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="components.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
